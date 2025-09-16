@@ -1,0 +1,1654 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 13px; /* Base font size reduced */
+  background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 50%, #e1f5fe 100%);
+  min-height: 100vh;
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* Handsontable Search Bar - Ensure it's always on top */
+.handsontable-search-bar {
+  z-index: 9999 !important;
+  position: fixed !important;
+  transform: translateZ(0) !important;
+  will-change: transform !important;
+}
+
+/* Override any Handsontable z-index issues */
+.handsontable-search-bar * {
+  z-index: inherit !important;
+}
+
+/* Ensure Handsontable header doesn't interfere */
+.handsontable .ht_clone_top {
+  z-index: 999 !important;
+}
+
+.handsontable .ht_clone_left {
+  z-index: 999 !important;
+}
+
+.handsontable .ht_clone_corner {
+  z-index: 999 !important;
+}
+
+/* Handsontable Dropdown Customization - Remove Scrollbars */
+.htDropdownMenu .ht_clone_top .wtHolder {
+  overflow-y: visible !important;
+  max-height: none !important;
+}
+
+.htDropdownMenu .htCore {
+  overflow-y: visible !important;
+  max-height: none !important;
+}
+
+.htDropdownMenu {
+  max-height: none !important;
+}
+
+.htDropdownMenu .wtHolder {
+  overflow-y: visible !important;
+  overflow-x: hidden !important;
+  max-height: none !important;
+}
+
+.htDropdownMenu .wtHider {
+  overflow-y: visible !important;
+  max-height: none !important;
+}
+
+/* Handsontable Dropdown List Height */
+.htCore tbody tr.htDimmed {
+  display: table-row !important;
+}
+
+/* Color utility classes for badges */
+.bg-green-100 { background-color: #dcfce7; }
+.text-green-800 { color: #166534; }
+.border-green-200 { border-color: #bbf7d0; }
+
+.bg-red-100 { background-color: #fee2e2; }
+.text-red-800 { color: #991b1b; }
+.border-red-200 { border-color: #fecaca; }
+
+.bg-yellow-100 { background-color: #fef3c7; }
+.text-yellow-800 { color: #92400e; }
+.border-yellow-200 { border-color: #fde68a; }
+
+.bg-blue-100 { background-color: #dbeafe; }
+.text-blue-800 { color: #1e40af; }
+.border-blue-200 { border-color: #bfdbfe; }
+
+.bg-gray-100 { background-color: #f3f4f6; }
+.text-gray-800 { color: #1f2937; }
+.border-gray-200 { border-color: #e5e7eb; }
+
+.bg-orange-100 { background-color: #fed7aa; }
+.text-orange-800 { color: #9a3412; }
+.border-orange-200 { border-color: #fdba74; }
+
+.bg-purple-100 { background-color: #f3e8ff; }
+.text-purple-800 { color: #6b21a8; }
+.border-purple-200 { border-color: #e9d5ff; }
+
+/* Badge styling */
+.inline-flex {
+  display: inline-flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.border {
+  border-width: 1px;
+}
+
+/* Salary Table Styling - Now using same styles as custom-handsontable */
+.salary-table .handsontable {
+  font-size: 10px !important;
+}
+
+.salary-table th {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+  color: #333 !important;
+  font-weight: 600 !important;
+  height: 22px !important;
+  padding: 2px 4px !important;
+  line-height: 1 !important;
+  font-size: 10px !important;
+}
+
+.salary-table td {
+  border-color: rgba(187, 222, 251, 0.5) !important;
+  color: #333 !important;
+  font-size: 10px !important;
+  padding: 1px 3px !important;
+  height: 24px !important;
+  line-height: 1.1 !important;
+}
+
+.salary-table .ht_clone_top th,
+.salary-table .ht_clone_left th {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+  height: 22px !important;
+  padding: 2px 4px !important;
+}
+
+/* Remove scrollbars from Handsontable dropdown */
+.htDropdownMenu .wtHolder::-webkit-scrollbar {
+  display: none;
+}
+
+.htDropdownMenu .wtHolder {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Custom dropdown cell styling */
+.htDropdownMenu ul {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.htDropdownMenu .htUISelect {
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+
+/* Login Page Styles - Compact */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 50%, #e1f5fe 100%);
+  padding: 10px;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 2rem; /* Reduced padding */
+  border-radius: 12px; /* Smaller radius */
+  box-shadow: 0 6px 24px rgba(25, 118, 210, 0.12); /* Lighter shadow */
+  border: 1px solid rgba(187, 222, 251, 0.3);
+  width: 100%;
+  max-width: 420px; /* Smaller max width */
+  margin: 10px auto; /* Smaller margin */
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    max-width: 95%;
+    padding: 1rem; /* Even smaller on mobile */
+    margin: 5px;
+  }
+  
+  .login-title {
+    font-size: 1.3rem; /* Smaller title */
+    margin-bottom: 0.75rem;
+  }
+}
+
+.login-title {
+  color: #333;
+  text-align: center;
+  margin-bottom: 1rem; /* Reduced margin */
+  font-size: 1.5rem; /* Smaller font */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Smaller gap */
+}
+
+.form-group {
+  margin-bottom: 12px; /* Reduced spacing */
+}
+
+.form-label {
+  display: block;
+  color: #374151;
+  font-weight: 500;
+  margin-bottom: 4px; /* Smaller margin */
+  font-size: 0.8rem; /* Smaller font */
+}
+
+.form-input {
+  width: 100%;
+  padding: 6px 10px; /* Smaller padding */
+  border: 1px solid #d1d5db;
+  border-radius: 4px; /* Smaller radius */
+  font-size: 0.85rem; /* Smaller font */
+  transition: all 0.15s ease;
+  background: #ffffff;
+  font-family: inherit;
+  color: #374151;
+  height: 32px; /* Fixed height */
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1); /* Smaller shadow */
+  background: #ffffff;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+  font-size: 0.8rem; /* Smaller placeholder */
+}
+
+.login-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+  color: white;
+  border: none;
+  padding: 8px; /* Smaller padding */
+  border-radius: 8px; /* Smaller radius */
+  font-size: 0.9rem; /* Smaller font */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.75rem; /* Smaller margin */
+  height: 36px; /* Fixed height */
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(33, 150, 243, 0.25); /* Smaller shadow */
+}
+
+.login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message, .success-message {
+  border-radius: 4px; /* Smaller radius */
+  padding: 6px 8px; /* Smaller padding */
+  font-size: 0.8rem; /* Smaller font */
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Smaller gap */
+  margin-top: 8px; /* Smaller margin */
+}
+
+.error-message {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.success-message {
+  color: #065f46;
+  background: #d1fae5;
+  border: 1px solid #a7f3d0;
+}
+
+.switch-btn {
+  background: none;
+  border: none;
+  color: #2196f3;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 0.25rem; /* Smaller margin */
+  transition: color 0.2s ease;
+  font-size: 0.8rem; /* Smaller font */
+}
+
+.switch-btn:hover {
+  color: #1976d2;
+  text-decoration: underline;
+}
+
+/* Dashboard Styles - Compact */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  max-height: 100vh;
+  background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 50%, #e1f5fe 100%);
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 220px; /* Tăng từ 190px lên 220px để hiển thị đủ nội dung */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(227, 242, 253, 0.9) 100%);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(187, 222, 251, 0.5);
+  box-shadow: 2px 0 8px rgba(25, 118, 210, 0.06); /* Lighter shadow */
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 12px 12px 0; /* Smaller radius */
+}
+
+.sidebar-header {
+  padding: 1rem 0.75rem; /* Smaller padding */
+  border-bottom: 1px solid rgba(187, 222, 251, 0.5);
+  background: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  border-radius: 0 12px 0 0; /* Smaller radius */
+}
+
+.sidebar-title {
+  font-size: 1rem; /* Smaller font */
+  font-weight: 700;
+  margin: 0;
+  color: #1976d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px; /* Smaller gap */
+  text-shadow: 0 1px 2px rgba(25, 118, 210, 0.1);
+}
+
+.sidebar-nav {
+  padding: 0.75rem 0; /* Smaller padding */
+  flex: 1;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px; /* Smaller padding */
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 0.8rem; /* Smaller font */
+  margin: 1px 6px; /* Smaller margin */
+  border-radius: 8px; /* Smaller radius */
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: rgba(33, 150, 243, 0.1);
+  color: #333;
+  transform: translateX(2px); /* Smaller transform */
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+  color: #333;
+  border-left: 3px solid #2196f3; /* Smaller border */
+  font-weight: 600;
+  box-shadow: 0 1px 6px rgba(33, 150, 243, 0.15); /* Smaller shadow */
+}
+
+.nav-item i {
+  width: 16px; /* Smaller icon */
+  margin-right: 8px; /* Smaller margin */
+  font-size: 0.85rem; /* Smaller font */
+  text-align: center;
+}
+
+.logout-btn {
+  margin: 0.25rem 8px; /* Smaller margin */
+  padding: 6px 8px; /* Smaller padding */
+  border-radius: 8px; /* Smaller radius */
+  cursor: pointer;
+  font-size: 0.75rem; /* Smaller font */
+  transition: all 0.3s ease;
+  width: calc(100% - 16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px; /* Smaller gap */
+  font-weight: 500;
+  height: 28px; /* Fixed small height */
+  background: white;
+  color: #333; /* Màu chữ đen */
+  border: 2px solid #d1d5db; /* Viền xám nhạt */
+}
+
+.logout-btn:hover {
+  background: #f5f5f5;
+  color: #333; /* Màu chữ đen khi hover */
+  border: 2px solid #9ca3af; /* Viền xám khi hover */
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logout-btn i {
+  color: #666 !important; /* Icon màu đen nhạt */
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 220px; /* Tăng từ 190px lên 220px để phù hợp với sidebar */
+  padding: 1rem; /* Smaller padding */
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.content-header {
+  margin-bottom: 1rem; /* Smaller margin */
+}
+
+.content-title {
+  color: #333;
+  font-size: 1.25rem; /* Smaller font */
+  font-weight: 600;
+  margin: 0;
+}
+
+/* User Management Styles - Compact */
+.user-management, .table-management {
+  border-radius: 12px; /* Smaller radius */
+  padding: 1rem; /* Smaller padding */
+  max-height: calc(100vh - 80px); /* Smaller height */
+  overflow-y: auto;
+}
+
+.add-user-btn {
+  background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+  color: white;
+  border: none;
+  padding: 6px 12px; /* Smaller padding */
+  border-radius: 8px; /* Smaller radius */
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: 1rem; /* Smaller margin */
+  transition: all 0.3s ease;
+  font-size: 0.8rem; /* Smaller font */
+  height: 32px; /* Fixed small height */
+}
+
+.add-user-btn:hover {
+  background: linear-gradient(135deg, #1976d2 0%, #2196f3 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(33, 150, 243, 0.25); /* Smaller shadow */
+}
+
+/* Modal Styles - No Backdrop, Auto Positioning */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: transparent !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  padding: 20px 10px !important;
+  overflow-y: auto !important;
+  pointer-events: none !important;
+}
+
+.modal-overlay > * {
+  pointer-events: auto !important;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: #ffffff !important;
+  border-radius: 6px !important;
+  padding: 0 !important;
+  width: 90% !important;
+  max-width: 400px !important;
+  max-height: 80vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  animation: modalSlideUp 0.2s ease-out !important;
+  overflow: hidden !important;
+  position: relative !important;
+  margin: 0 !important;
+}
+
+/* Large modal for forms like customer management */
+.modal.large-modal {
+  width: 95% !important;
+  max-width: 800px !important;
+  max-height: 90vh !important;
+}
+
+/* Medium modal for smaller forms */
+.modal.medium-modal {
+  width: 90% !important;
+  max-width: 600px !important;
+  max-height: 85vh !important;
+}
+
+/* Specific modal sizes - compact versions */
+.modal.large-modal {
+  max-width: 700px; /* Smaller than before */
+  width: 85%;
+}
+
+.modal.medium-modal {
+  max-width: 550px; /* Smaller than before */
+  width: 80%;
+}
+
+@keyframes modalSlideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(15px) scale(0.98); /* Smaller movement */
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1); 
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px; /* Smaller padding */
+  background: #f8fafc;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  margin: 0;
+}
+
+.modal-title {
+  color: #1e293b;
+  font-size: 0.95rem; /* Smaller font */
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Smaller gap */
+}
+
+.close-btn, .modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1rem; /* Smaller font */
+  color: #64748b;
+  cursor: pointer;
+  padding: 2px; /* Smaller padding */
+  width: 20px; /* Smaller size */
+  height: 20px; /* Smaller size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px; /* Smaller radius */
+  transition: all 0.15s ease;
+}
+
+.close-btn:hover, .modal-close-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.modal-form {
+  padding: 12px; /* Smaller padding */
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Smaller gap */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.form-row {
+  display: flex;
+  gap: 8px; /* Smaller gap */
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-select {
+  width: 100%;
+  padding: 6px 8px; /* Smaller padding */
+  border: 1px solid #d1d5db;
+  border-radius: 4px; /* Smaller radius */
+  font-size: 0.8rem; /* Smaller font */
+  background: #ffffff;
+  transition: all 0.15s ease;
+  color: #374151;
+  height: 30px; /* Fixed small height */
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1); /* Smaller shadow */
+}
+
+.modal-actions {
+  display: flex;
+  gap: 6px; /* Smaller gap */
+  justify-content: flex-end;
+  padding: 10px 12px; /* Smaller padding */
+  background: #f8fafc;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  margin: 0;
+}
+
+.btn-secondary, .btn-primary, .btn-warning {
+  padding: 6px 12px; /* Smaller padding */
+  border-radius: 4px; /* Smaller radius */
+  cursor: pointer;
+  font-size: 0.8rem; /* Smaller font */
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px; /* Smaller gap */
+  transition: all 0.15s ease;
+  text-decoration: none;
+  min-width: 60px; /* Smaller min-width */
+  justify-content: center;
+  height: 28px; /* Fixed small height */
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+.btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: #2563eb;
+}
+
+.btn-warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.btn-warning:hover {
+  background: #fde68a;
+  border-color: #f59e0b;
+}
+
+/* Table Container - Compact */
+.table-container {
+  margin-top: 0.5rem; /* Smaller margin */
+  border-radius: 12px; /* Smaller radius */
+  overflow: hidden;
+  border: 1px solid rgba(187, 222, 251, 0.5);
+  max-width: 100%;
+  overflow-x: auto;
+  width: 100%;
+  min-height: 600px; /* Smaller height */
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.transaction-table-container {
+  border: 1px solid rgba(187, 222, 251, 0.5);
+  border-radius: 12px; /* Smaller radius */
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Custom Handsontable styles - ULTRA COMPACT */
+.handsontable .ht_master .wtHolder .wtHider .wtSpreader .wtTable {
+  font-size: 10px !important; /* Tăng từ 9px lên 10px */
+  z-index: 1;
+}
+
+.handsontable th {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+  color: #333 !important;
+  font-weight: 600 !important;
+  height: 24px !important;
+  padding: 2px 4px !important;
+  line-height: 1.1 !important;
+  z-index: 1;
+  font-size: 10px !important;
+}
+
+.handsontable td {
+  border-color: rgba(187, 222, 251, 0.5) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 120px; /* Even smaller max width */
+  z-index: 1;
+  color: #333 !important;
+  font-size: 10px !important; /* Tăng từ 9px lên 10px */
+  padding: 1px 3px !important; /* Minimal padding */
+  height: 24px !important; /* Ultra small row height */
+  line-height: 1.1 !important;
+  vertical-align: middle !important; /* Ensure consistent vertical alignment */
+  box-sizing: border-box !important; /* Ensure consistent box sizing */
+}
+
+/* FIX FOR ROW MISALIGNMENT - Force consistent row heights */
+.handsontable tbody tr {
+  height: 24px !important; /* Force consistent row height */
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.handsontable tbody tr td {
+  height: 24px !important; /* Force consistent cell height */
+  min-height: 24px !important;
+  max-height: 24px !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+}
+
+/* Ultra compact row heights */
+.handsontable tbody tr:nth-child(even) td {
+  background-color: rgba(227, 242, 253, 0.3) !important;
+  height: 24px !important; /* Ultra small row */
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.handsontable tbody tr:nth-child(odd) td {
+  background-color: #ffffff !important;
+  height: 24px !important; /* Ultra small row */
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.handsontable tbody tr:hover td {
+  background-color: rgba(187, 222, 251, 0.4) !important;
+  height: 24px !important; /* Ultra small row */
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.handsontable td.current {
+  background-color: rgba(144, 202, 249, 0.6) !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.custom-handsontable td {
+  padding: 1px 3px !important; /* Minimal padding */
+  vertical-align: middle !important;
+  height: 24px !important; /* Ultra small height */
+  line-height: 22px !important; /* Adjusted line height */
+  min-height: 24px !important;
+  max-height: 24px !important;
+  box-sizing: border-box !important;
+}
+
+.custom-handsontable .ht_master .htCore tbody th,
+.custom-handsontable .ht_clone_left .htCore tbody th {
+  height: 24px !important;
+  padding: 2px 4px !important;
+  vertical-align: middle !important;
+  line-height: 1.1 !important;
+}
+
+.custom-handsontable tr {
+  height: 24px !important; /* Ultra small row height */
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.custom-handsontable td div,
+.custom-handsontable th div {
+  line-height: 1.1 !important;
+  vertical-align: middle !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* FIX FOR SPECIFIC CARDS MANAGEMENT ALIGNMENT ISSUES */
+.handsontable .ht_master tbody,
+.handsontable .ht_clone_left tbody {
+  height: auto !important;
+}
+
+.handsontable .ht_master tbody tr,
+.handsontable .ht_clone_left tbody tr {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+}
+
+.handsontable .ht_master tbody tr td,
+.handsontable .ht_clone_left tbody tr td {
+  height: 24px !important;
+  min-height: 24px !important;
+  max-height: 24px !important;
+  line-height: 22px !important;
+  vertical-align: middle !important;
+  padding: 1px 3px !important;
+  box-sizing: border-box !important;
+}
+
+/* Ultra compact buttons and icons inside cells */
+.handsontable td button {
+  padding: 1px 3px !important;
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+  height: 18px !important;
+  min-width: 18px !important;
+  border-radius: 3px !important;
+}
+
+.handsontable td i {
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+}
+
+.handsontable td .fa, .handsontable td .fas, .handsontable td .fab {
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+}
+
+/* Ultra compact user avatars in cells */
+.handsontable td .w-8, .handsontable td .h-8 {
+  width: 16px !important;
+  height: 16px !important;
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+}
+
+/* Ultra compact badges and tags */
+.handsontable td .inline-flex {
+  padding: 1px 4px !important;
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+  height: 16px !important;
+}
+
+/* Ultra compact code elements */
+.handsontable td code {
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+  padding: 1px 2px !important;
+}
+
+/* Ultra compact tag buttons */
+.handsontable td .tag-employee-btn {
+  font-size: 10px !important; /* Tăng từ 7px lên 10px */
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1.1 !important;
+}
+
+/* Ultra compact dropdown indicators */
+.handsontable td.htDropdown:after {
+  content: "▼";
+  position: absolute;
+  right: 2px; /* Closer to edge */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 10px !important; /* Tăng từ 6px lên 10px */
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Dropdown arrow styling - smaller */
+.handsontable td.htDropdown:after {
+  content: "▼";
+  position: absolute;
+  right: 4px; /* Closer to edge */
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 10px !important; /* Tăng từ 8px lên 10px */
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* API Key Management - Compact */
+.api-keys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Smaller gap */
+  margin-top: 0.5rem; /* Smaller margin */
+}
+
+.api-key-item {
+  background: rgba(227, 242, 253, 0.3);
+  border: 1px solid rgba(187, 222, 251, 0.5);
+  border-radius: 8px; /* Smaller radius */
+  padding: 0.75rem; /* Smaller padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.api-key-info h4 {
+  color: #333;
+  margin: 0 0 0.25rem 0; /* Smaller margin */
+  font-size: 0.85rem; /* Smaller font */
+  font-weight: 600;
+}
+
+.api-key-info p {
+  color: #666;
+  margin: 0;
+  font-size: 0.75rem; /* Smaller font */
+}
+
+.api-key-key {
+  font-family: 'Courier New', monospace;
+  background: rgba(187, 222, 251, 0.4);
+  padding: 4px 8px; /* Smaller padding */
+  border-radius: 6px; /* Smaller radius */
+  font-size: 0.7rem; /* Smaller font */
+  color: #333;
+  border: 1px solid rgba(187, 222, 251, 0.6);
+}
+
+/* Mobile responsive - SUPER COMPACT on mobile */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -220px; /* Cập nhật cho phù hợp với width mới */
+    width: 220px; /* Cập nhật cho phù hợp với width mới */
+    height: 100vh;
+    z-index: 50;
+    transition: left 0.3s ease-in-out;
+    border-radius: 0 12px 12px 0; /* Smaller radius */
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+  }
+  
+  .sidebar.mobile-open {
+    left: 0;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 0.75rem; /* Smaller padding on mobile */
+  }
+  
+  .nav-item {
+    padding: 12px 18px; /* Larger touch targets for mobile */
+    font-size: 0.9rem; /* More readable on mobile */
+    min-height: 44px; /* Standard iOS touch target */
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: all 0.2s ease;
+  }
+  
+  .nav-item:active {
+    background: rgba(33, 150, 243, 0.2);
+    transform: scale(0.98);
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 250px; /* Rộng hơn trên mobile để hiển thị đủ nội dung */
+    left: -250px; /* Cập nhật cho phù hợp với width mới */
+  }
+  
+  .main-content {
+    padding: 0.25rem; /* Smaller padding for mobile */
+  }
+  
+  .form-row {
+    flex-direction: column;
+  }
+  
+/* Mobile modal adjustments */
+@media (max-width: 768px) {
+  .modal-overlay {
+    align-items: flex-start !important;
+    padding: 10px !important;
+  }
+  
+  .modal {
+    margin: 0 !important;
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    max-height: calc(100vh - 20px) !important;
+    position: relative !important;
+  }
+  
+  .modal.large-modal {
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    max-height: calc(100vh - 20px) !important;
+  }
+  
+  .modal.medium-modal {
+    width: calc(100% - 20px) !important;
+    max-width: none !important;
+    max-height: calc(100vh - 30px) !important;
+  }
+}
+  
+  .table-container {
+    min-height: 300px; /* Smaller table height on mobile */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  }
+  
+  .handsontable {
+    font-size: 9px !important;
+  }
+  
+  .handsontable th {
+    font-size: 9px !important; 
+    height: 20px !important; /* Very compact header */
+    padding: 1px 2px !important;
+    min-width: 50px !important;
+    white-space: nowrap !important;
+  }
+  
+  .handsontable td {
+    font-size: 9px !important;
+    height: 22px !important; /* Very compact cells */
+    padding: 1px 3px !important; /* Minimal padding */
+    min-width: 50px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  
+  /* Mobile specific table styling */
+  .custom-handsontable .htCore {
+    font-size: 9px !important;
+  }
+  
+  /* Ultra compact buttons in cells on mobile */
+  .handsontable td button {
+    padding: 0px 2px !important;
+    font-size: 8px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+  }
+  
+  /* Mobile friendly column widths */
+  .handsontable colgroup col:nth-child(1) { width: 60px !important; } /* ID Bank */
+  .handsontable colgroup col:nth-child(2) { width: 70px !important; } /* Bank */
+  .handsontable colgroup col:nth-child(3) { width: 80px !important; } /* Name */
+  .handsontable colgroup col:nth-child(4) { width: 100px !important; } /* Số thẻ */
+  .handsontable colgroup col:nth-child(5) { width: 50px !important; } /* Date */
+  .handsontable colgroup col:nth-child(6) { width: 40px !important; } /* CVV */
+  .handsontable colgroup col:nth-child(7) { width: 80px !important; } /* STK */
+  .handsontable colgroup col:nth-child(8) { width: 40px !important; } /* SL ADD */
+  .handsontable colgroup col:nth-child(9) { width: 100px !important; } /* Tag NV */
+  .handsontable colgroup col:nth-child(10) { width: 120px !important; } /* NOTE */
+}
+
+/* Extra small mobile devices */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.125rem; /* Minimal padding */
+  }
+  
+  .table-container {
+    min-height: 250px;
+    margin: 0; /* Remove margins */
+  }
+  
+  .handsontable th {
+    font-size: 8px !important;
+    height: 18px !important;
+    padding: 1px 1px !important;
+  }
+  
+  .handsontable td {
+    font-size: 8px !important;
+    height: 20px !important;
+    padding: 1px 2px !important;
+  }
+  
+  /* Very compact columns for small screens */
+  .handsontable colgroup col:nth-child(1) { width: 50px !important; }
+  .handsontable colgroup col:nth-child(2) { width: 60px !important; }
+  .handsontable colgroup col:nth-child(3) { width: 70px !important; }
+  .handsontable colgroup col:nth-child(4) { width: 90px !important; }
+  .handsontable colgroup col:nth-child(5) { width: 45px !important; }
+  .handsontable colgroup col:nth-child(6) { width: 35px !important; }
+  .handsontable colgroup col:nth-child(7) { width: 70px !important; }
+  .handsontable colgroup col:nth-child(8) { width: 35px !important; }
+  .handsontable colgroup col:nth-child(9) { width: 80px !important; }
+  .handsontable colgroup col:nth-child(10) { width: 100px !important; }
+}
+
+/* Permission Modal - Compact but still functional */
+.permission-modal {
+  width: 90% !important;
+  max-width: 700px !important; /* Smaller than before */
+  max-height: 80vh; /* Smaller height */
+  height: 80vh;
+}
+
+.permission-card {
+  transition: all 0.1s ease; /* Faster transition */
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px; /* Smaller radius */
+  margin-bottom: 8px; /* Smaller margin */
+  padding: 8px; /* Smaller padding */
+}
+
+.permission-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06); /* Lighter shadow */
+}
+
+.permissions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Smaller min-width */
+  gap: 8px; /* Smaller gap */
+  padding: 12px 0; /* Smaller padding */
+  max-height: 300px; /* Smaller height */
+  overflow-y: auto;
+}
+
+/* Sidebar Bottom Section - Compact */
+.sidebar-bottom {
+  background: linear-gradient(180deg, transparent 0%, rgba(227, 242, 253, 0.3) 50%);
+  border-top: 1px solid rgba(187, 222, 251, 0.5);
+  padding: 0.5rem 0; /* Smaller padding */
+  border-radius: 0 0 12px 0; /* Smaller radius */
+}
+
+/* Mobile menu header - Compact */
+.mobile-menu-header {
+  display: none;
+  padding: 0.75rem; /* Smaller padding */
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(187, 222, 251, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.1);
+}
+
+/* Mobile header title */
+.mobile-menu-header h1 {
+  font-size: 1.1rem !important;
+  font-weight: 700;
+  color: #1976d2 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.mobile-menu-header button {
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.mobile-menu-header button:hover {
+  background: rgba(25, 118, 210, 0.1);
+}
+
+/* Mobile overlay */
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 45;
+  display: none;
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 1024px) {
+  .mobile-menu-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Adjust main content for mobile header */
+  .main-content {
+    padding-top: 4rem; /* Account for fixed mobile header */
+  }
+  
+  .mobile-overlay.show {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-header {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .mobile-menu-header h1 {
+    font-size: 1rem !important;
+  }
+  
+  .main-content {
+    padding-top: 3.5rem; /* Smaller header height */
+  }
+}
+
+/* Security notice - Compact */
+.security-notice {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 4px; /* Smaller radius */
+  padding: 8px; /* Smaller padding */
+  font-size: 0.75rem; /* Smaller font */
+  color: #0c4a6e;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.3; /* Tighter line height */
+}
+
+/* ==================== GLOBAL BUTTON STYLES ==================== */
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: white;
+  color: #374151;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.btn:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  border-color: #e5e7eb;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 2px 4px rgba(25, 118, 210, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%);
+  box-shadow: 0 4px 8px rgba(25, 118, 210, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);  
+  color: white;
+  border: none;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #6b7280;
+}
+
+.btn-outline:hover {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #9ca3af;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  border-radius: 4px;
+}
+
+/* ==================== END GLOBAL BUTTON STYLES ==================== */
+
+/* ==================== PAYMENT MANAGEMENT STYLES ==================== */
+
+.payment-management {
+  padding: 1rem;
+}
+
+.payment-management .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.payment-management .header-left h1.page-title {
+  color: #1565c0;
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.payment-management .header-left .page-subtitle {
+  color: #546e7a;
+  margin: 0.25rem 0 0 0;
+  font-size: 0.875rem;
+}
+
+.payment-management .header-actions .btn {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.payment-management .header-actions .btn-primary {
+  background: #1976d2;
+  color: white;
+}
+
+.payment-management .header-actions .btn-primary:hover {
+  background: #1565c0;
+}
+
+.payment-management .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.payment-management .stat-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 4px solid #e2e8f0;
+}
+
+.payment-management .stat-card-primary { border-left-color: #3b82f6; }
+.payment-management .stat-card-success { border-left-color: #10b981; }
+.payment-management .stat-card-warning { border-left-color: #f59e0b; }
+.payment-management .stat-card-info { border-left-color: #06b6d4; }
+
+.payment-management .stat-content {
+  flex: 1;
+}
+
+.payment-management .stat-number {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 0.25rem;
+}
+
+.payment-management .stat-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.payment-management .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-left: 1rem;
+}
+
+.payment-management .stat-card-primary .stat-icon {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.payment-management .stat-card-success .stat-icon {
+  background: #f0fdf4;
+  color: #10b981;
+}
+
+.payment-management .stat-card-warning .stat-icon {
+  background: #fffbeb;
+  color: #f59e0b;
+}
+
+.payment-management .stat-card-info .stat-icon {
+  background: #f0fdfa;
+  color: #06b6d4;
+}
+
+.payment-management .tab-container {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.payment-management .tab-nav {
+  display: flex;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.payment-management .tab-btn {
+  background: none;
+  border: none;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  font-weight: 500;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.payment-management .tab-btn:hover {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.payment-management .tab-btn.active {
+  background: white;
+  color: #3b82f6;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.payment-management .tab-panel {
+  padding: 1.5rem;
+}
+
+.payment-management .table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.payment-management .table-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.payment-management .record-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+}
+
+.payment-management .handsontable-container {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.payment-management .reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.payment-management .reports-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.payment-management .date-filters {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.payment-management .form-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  background: white;
+  cursor: pointer;
+}
+
+.payment-management .financial-table-container {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+}
+
+.payment-management .financial-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.payment-management .financial-table th {
+  background: #f8fafc;
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.payment-management .financial-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+}
+
+.payment-management .financial-table .currency {
+  text-align: right;
+  font-weight: 500;
+}
+
+.payment-management .financial-table .balance {
+  font-weight: 600;
+  color: #059669;
+}
+
+.payment-management .text-center {
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ==================== END PAYMENT MANAGEMENT STYLES ==================== */
+
+/* RESET VỀ GỐC - Đơn giản hóa */
